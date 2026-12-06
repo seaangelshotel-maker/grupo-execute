@@ -1,5 +1,6 @@
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { posts } from "@/lib/posts";
+import { dataBR, getPosts } from "@/lib/blog";
 
 export const metadata = {
   title: "Blog — Grupo Execute",
@@ -7,7 +8,8 @@ export const metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default function Blog() {
+export default async function Blog() {
+  const posts = await getPosts();
   return (
     <main>
       <PageHero tag="Blog" title="Ideias para quem executa." text="Artigos sobre empreendedorismo, tecnologia, marketing, inteligência artificial e gestão." />
@@ -18,13 +20,15 @@ export default function Blog() {
             <h2 className="mt-3 text-3xl font-black tracking-tight md:text-4xl">Os primeiros artigos estão chegando.</h2>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-3">
             {posts.map((p) => (
-              <article key={p.slug} className="rounded-2xl border border-black/10 p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-black/45">{p.category} · {p.date}</p>
-                <h2 className="mt-3 text-2xl font-black tracking-tight">{p.title}</h2>
-                <p className="mt-3 text-zinc-600">{p.excerpt}</p>
-              </article>
+              <Link key={p.id} href={`/blog/${p.slug}`} className="group block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {p.hasImage ? <img src={`/img/articles/${p.id}`} alt={p.title} loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover" /> : <div className="aspect-[16/10] w-full rounded-2xl bg-zinc-200" />}
+                <p className="mt-4 text-xs font-bold uppercase tracking-[0.25em] text-black/45">{p.category} · {dataBR(p.date)}</p>
+                <h2 className="mt-2 text-2xl font-black tracking-tight group-hover:underline">{p.title}</h2>
+                <p className="mt-2 text-zinc-600">{p.excerpt}</p>
+              </Link>
             ))}
           </div>
         )}

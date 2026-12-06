@@ -1,17 +1,19 @@
 import PageHero from "@/components/PageHero";
 import PhoneFrame from "@/components/PhoneFrame";
-import { cases } from "@/lib/portfolio";
+import { getCases } from "@/lib/portfolio";
 
 export const metadata = { title: "Projetos — Grupo Execute" };
 
-export default function Projetos() {
+
+export default async function Projetos() {
+  const cases = await getCases();
   return (
     <main>
       <PageHero tag="Projetos próprios" title="Nossa prova é o que operamos." text="Desenvolvemos e administramos produtos digitais próprios. Eles mostram, na prática, do que a Execute é capaz." />
       <section className="grain bg-black text-white">
         <div className="mx-auto max-w-7xl divide-y divide-white/10 px-6 md:px-10">
           {cases.map((c, i) => (
-            <article key={c.slug} className="grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+            <article key={c.id} className="grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24">
               <div className={i % 2 ? "md:order-2" : ""}>
                 <PhoneFrame src={c.img} alt={`${c.n} no celular`} />
               </div>

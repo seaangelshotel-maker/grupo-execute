@@ -13,6 +13,7 @@ service cloud.firestore {
     }
 
     match /pages/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /projects/{id} { allow read: if true; allow write: if isAdmin(); }
     match /articles/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow write: if isAdmin(); }
 
     // Vitrine dos conteudos (metadados): membros logados veem os publicados.

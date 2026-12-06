@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Mark from "@/components/Mark";
 import PhoneFrame from "@/components/PhoneFrame";
-import { cases } from "@/lib/portfolio";
+import { getCases } from "@/lib/portfolio";
+
 
 const solucoes = [
   ["01", "Sites, plataformas e apps", "Produtos digitais do zero ao ar: rápidos, responsivos e prontos para crescer."],
@@ -13,7 +14,8 @@ const solucoes = [
 ];
 const faixa = ["Tecnologia", "Estratégia", "Inteligência artificial", "Automação", "Marketing", "Execução"];
 
-export default function Home() {
+export default async function Home() {
+  const cases = await getCases();
   return (
     <main>
       <section className="grain relative overflow-hidden bg-black text-white">
@@ -61,7 +63,7 @@ export default function Home() {
         <h2 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">Cases e resultados</h2>
         <div className="-mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
           {cases.map((c) => (
-            <a key={c.slug} href={c.url} target="_blank" rel="noopener noreferrer" className="group w-[210px] shrink-0 snap-start lg:w-auto">
+            <a key={c.id} href={c.url} target="_blank" rel="noopener noreferrer" className="group w-[210px] shrink-0 snap-start lg:w-auto">
               <PhoneFrame src={c.img} alt={`${c.n} no celular`} className="transition group-hover:-translate-y-2" />
               <p className="mt-5 text-center text-lg font-black tracking-tight">{c.n}</p>
               <p className="text-center text-sm text-black/50">{c.t}</p>

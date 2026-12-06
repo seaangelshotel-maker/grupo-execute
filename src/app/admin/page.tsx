@@ -5,6 +5,7 @@ import { db } from "@/lib/firebase";
 import { erroAuth, type Profile, type Role } from "@/lib/auth";
 import { categorias, type Conteudo } from "@/lib/content";
 import ClubShell from "@/components/ClubShell";
+import { Blog, Projetos } from "@/components/AdminDB";
 
 type Membro = Profile & { id: string };
 const vazio = { title: "", summary: "", category: categorias[0], type: "artigo", access: "gratuito", status: "rascunho", body: "", videoUrl: "" };
@@ -115,16 +116,16 @@ function Membros() {
 }
 
 function Painel() {
-  const [aba, setAba] = useState<"c" | "m">("c");
+  const [aba, setAba] = useState<"c" | "m" | "p" | "b">("c");
   return (
     <>
       <h1 className="text-4xl font-black tracking-tight">Painel administrativo</h1>
       <div className="mb-10 mt-6 flex gap-2">
-        {([["c", "Conteúdos"], ["m", "Membros"]] as const).map(([k, l]) => (
+        {([["c", "Conteúdos"], ["p", "Projetos"], ["b", "Blog"], ["m", "Membros"]] as const).map(([k, l]) => (
           <button key={k} onClick={() => setAba(k)} className={`rounded-full border px-5 py-2 text-sm font-bold ${aba === k ? "border-black bg-black text-white" : "border-zinc-300"}`}>{l}</button>
         ))}
       </div>
-      {aba === "c" ? <Conteudos /> : <Membros />}
+      {aba === "c" ? <Conteudos /> : aba === "p" ? <Projetos /> : aba === "b" ? <Blog /> : <Membros />}
     </>
   );
 }
