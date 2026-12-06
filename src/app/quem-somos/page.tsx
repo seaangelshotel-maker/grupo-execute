@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import Ph from "@/components/Ph";
 
 export const metadata = { title: "Quem somos — Grupo Execute" };
 
@@ -22,6 +23,7 @@ export default function QuemSomos() {
           </div>
         ))}
       </section>
+      <section className="mx-auto max-w-7xl px-6 pt-20"><Ph label="Foto da equipe" className="aspect-[21/9]" /></section>
       <section className="mx-auto max-w-7xl px-6 py-28">
         <h2 className="max-w-3xl text-4xl font-black leading-tight tracking-tight md:text-6xl">Visão</h2>
         <p className="mt-8 max-w-3xl text-xl leading-relaxed text-zinc-700">Ser a estrutura que une conhecimento, tecnologia e oportunidades de negócio: construindo relacionamentos, distribuindo conhecimento, comercializando produtos digitais e gerando negócios reais para quem faz parte do ecossistema.</p>

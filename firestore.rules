@@ -2,20 +2,31 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'; }
+    function myRole() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function isAdmin() { return signedIn() && myRole() == 'admin'; }
+    function premiumRole() { return signedIn() && myRole() in ['premium', 'aluno', 'admin']; }
 
-    // Perfis: público para leitura de membros logados; cada um edita o próprio (sem mudar o papel).
     match /users/{uid} {
-      allow read: if signedIn();
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'member';
       allow update: if (signedIn() && request.auth.uid == uid && request.resource.data.role == resource.data.role) || isAdmin();
     }
 
-    // Conteúdo público do site (páginas, artigos): leitura aberta, escrita só admin.
     match /pages/{id} { allow read: if true; allow write: if isAdmin(); }
     match /articles/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow write: if isAdmin(); }
 
-    // Todo o resto fica fechado até ser liberado em fase própria.
+    // Vitrine dos conteudos (metadados): membros logados veem os publicados.
+    match /contents/{id} {
+      allow read: if isAdmin();
+      allow read: if signedIn() && resource.data.status == 'publicado';
+      allow write: if isAdmin();
+    }
+    // Corpo e video: gratuito para logados; premium so para premium/aluno/admin.
+    match /contentBodies/{id} {
+      allow read: if isAdmin() || (signedIn() && get(/databases/$(database)/documents/contents/$(id)).data.status == 'publicado' && (get(/databases/$(database)/documents/contents/$(id)).data.access == 'gratuito' || premiumRole()));
+      allow write: if isAdmin();
+    }
+
     match /{document=**} { allow read, write: if isAdmin(); }
   }
 }

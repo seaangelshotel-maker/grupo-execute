@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Mark from "@/components/Mark";
+import Ph from "@/components/Ph";
 
 const solucoes = [
   ["01", "Sites, plataformas e apps", "Produtos digitais do zero ao ar: rápidos, responsivos e prontos para crescer."],
@@ -73,6 +74,21 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-6 py-28">
+        <h2 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">Cases e resultados</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {["Case 1", "Case 2", "Case 3"].map((c) => <Ph key={c} label={`Imagem · ${c}`} />)}
+        </div>
+      </section>
+
+      <section className="grain bg-black text-white">
+        <div className="mx-auto max-w-7xl px-6 py-24 text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-white/45">Comunidade</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-4xl font-black leading-tight tracking-tight md:text-6xl">Execute Club</h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-white/65">Conteúdo de empreendedorismo, networking e oportunidades para quem executa. Entre para o clube.</p>
+          <Link href="/club" className="mt-8 inline-block rounded-full bg-white px-8 py-3.5 font-bold text-black transition hover:bg-zinc-300">Conhecer o Club</Link>
         </div>
       </section>
     </main>
