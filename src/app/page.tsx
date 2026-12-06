@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Mark from "@/components/Mark";
-import Ph from "@/components/Ph";
+import PhoneFrame from "@/components/PhoneFrame";
+import { cases } from "@/lib/portfolio";
 
 const solucoes = [
   ["01", "Sites, plataformas e apps", "Produtos digitais do zero ao ar: rápidos, responsivos e prontos para crescer."],
@@ -78,8 +79,14 @@ export default function Home() {
       </section>
       <section className="mx-auto max-w-7xl px-6 py-28">
         <h2 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">Cases e resultados</h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {["Case 1", "Case 2", "Case 3"].map((c) => <Ph key={c} label={`Imagem · ${c}`} />)}
+        <div className="-mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+          {cases.map((c) => (
+            <a key={c.slug} href={c.url} target="_blank" rel="noopener noreferrer" className="group w-[210px] shrink-0 snap-start lg:w-auto">
+              <PhoneFrame src={c.img} alt={`${c.n} no celular`} className="transition group-hover:-translate-y-2" />
+              <p className="mt-5 text-center text-lg font-black tracking-tight">{c.n}</p>
+              <p className="text-center text-sm text-black/50">{c.t}</p>
+            </a>
+          ))}
         </div>
       </section>
 
