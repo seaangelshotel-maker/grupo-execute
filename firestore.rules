@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'; }
+
+    // Perfis: público para leitura de membros logados; cada um edita o próprio (sem mudar o papel).
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'member';
+      allow update: if (signedIn() && request.auth.uid == uid && request.resource.data.role == resource.data.role) || isAdmin();
+    }
+
+    // Conteúdo público do site (páginas, artigos): leitura aberta, escrita só admin.
+    match /pages/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /articles/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow write: if isAdmin(); }
+
+    // Todo o resto fica fechado até ser liberado em fase própria.
+    match /{document=**} { allow read, write: if isAdmin(); }
+  }
+}
