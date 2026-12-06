@@ -5,6 +5,7 @@ const links = [
   ["Quem somos", "/quem-somos"],
   ["Soluções", "/solucoes"],
   ["Projetos", "/projetos"],
+  ["Blog", "/blog"],
   ["Execute Club", "/club"],
 ];
 

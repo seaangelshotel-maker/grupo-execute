@@ -4,6 +4,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://grupo-execute.vercel.app"),
+  openGraph: { siteName: "Grupo Execute", locale: "pt_BR", type: "website", title: "Grupo Execute — Tecnologia, estratégia e execução", description: "Transformamos ideias em estruturas, produtos e operações: tecnologia, IA, automação, marketing e inteligência comercial." },
+  twitter: { card: "summary_large_image" },
   title: "Grupo Execute — Tecnologia, estratégia e execução",
   description: "Transformamos ideias em estruturas, produtos e operações: tecnologia, IA, automação, marketing e inteligência comercial.",
 };
