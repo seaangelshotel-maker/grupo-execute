@@ -57,26 +57,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-zinc-100">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-28 md:grid-cols-2">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.3em] text-black/45">Três pilares</p>
-            <h2 className="mt-4 text-4xl font-black leading-tight tracking-tight md:text-6xl">Uma estrutura. Três frentes.</h2>
-          </div>
-          <div className="space-y-px bg-black">
-            {[
-              ["Grupo Execute", "Tecnologia, estratégia, marketing e inteligência comercial. Atende empresas e desenvolve soluções sob medida."],
-              ["Lagos GO", "Plataforma digital da Região dos Lagos: turismo, serviços, negócios locais e comunidade. Nosso grande case."],
-              ["Guida Trips", "Agência de turismo integrada à Lagos GO: passeios, experiências, planejamento de viagens e atendimento."],
-            ].map(([t, d]) => (
-              <div key={t} className="bg-white p-7">
-                <h3 className="text-xl font-black">{t}</h3>
-                <p className="mt-2 text-zinc-600">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
       <section className="mx-auto max-w-7xl px-6 py-28">
         <h2 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">Cases e resultados</h2>
         <div className="-mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
