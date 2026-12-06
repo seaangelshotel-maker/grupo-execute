@@ -1,5 +1,4 @@
 import PageHero from "@/components/PageHero";
-import Ph from "@/components/Ph";
 import PhoneFrame from "@/components/PhoneFrame";
 import { cases } from "@/lib/portfolio";
 
@@ -26,14 +25,6 @@ export default function Projetos() {
               </div>
             </article>
           ))}
-          <article className="grid gap-8 py-16 md:grid-cols-[1fr_1.4fr] md:py-24">
-            <Ph label="Imagem · Execute Studio" className="aspect-[16/9] md:col-span-2" />
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-white/45">Central de conteúdo e operação</p>
-              <h2 className="mt-3 text-5xl font-black tracking-tighter md:text-7xl">Execute Studio</h2>
-            </div>
-            <p className="self-end text-lg leading-relaxed text-white/70">Nossa plataforma interna para produzir, aprovar e publicar conteúdo das marcas, com apoio de inteligência artificial.</p>
-          </article>
         </div>
       </section>
     </main>
