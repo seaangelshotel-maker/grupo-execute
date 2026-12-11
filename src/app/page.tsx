@@ -61,7 +61,7 @@ export default async function Home() {
 
       <section className="mx-auto max-w-7xl px-6 py-28">
         <h2 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">Cases e resultados</h2>
-        <div className="-mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+        <div className="-mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-7 lg:gap-4 lg:overflow-visible lg:px-0">
           {cases.map((c) => (
             <a key={c.id} href={c.url} target="_blank" rel="noopener noreferrer" className="group w-[210px] shrink-0 snap-start lg:w-auto">
               <PhoneFrame src={c.img} alt={`${c.n} no celular`} className="transition group-hover:-translate-y-2" />

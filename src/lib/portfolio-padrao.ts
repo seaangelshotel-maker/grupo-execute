@@ -8,5 +8,6 @@ export const casesPadrao: CasePadrao[] = [
   { n: "Arraial Show", t: "Reservas de passeios", d: "Passeios de barco, buggy, quadriciclo e mergulho em Arraial do Cabo, com reserva por data e atendimento por WhatsApp.", url: "https://arraialshow.com.br", img: "/projetos/arraialshow.jpg", order: 4 },
   { n: "Hotel Sea Angels", t: "Hotel boutique em Arraial do Cabo", d: "Site institucional e de reservas do hotel, a 30 passos da principal praia de Arraial do Cabo.", url: "https://hotelseaangels.com.br", img: "/projetos/seaangels.jpg", order: 5 },
   { n: "K21 Festas", t: "Salão de festas em Sepetiba, RJ", d: "Site do salão para até 100 pessoas, com piscina com cascata e estrutura completa, e reserva direta por WhatsApp.", url: "https://k21festas.com.br", img: "/projetos/k21.jpg", order: 6 },
+  { n: "Mundo Mulher", t: "Loja virtual em Sepetiba, RJ", d: "Loja online de maquiagem, perfumes árabes, body splash, acessórios e kits presenteáveis, com compra online e retirada na loja.", url: "https://mundo-mulher-sepetiba.vercel.app", img: "/projetos/mundomulher.jpg", order: 7 },
 ];
 
