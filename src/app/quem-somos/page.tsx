@@ -1,7 +1,8 @@
+import { meta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Ph from "@/components/Ph";
 
-export const metadata = { title: "Quem somos — Grupo Execute" };
+export const metadata = meta("Quem somos — Grupo Execute", "Conheça o Grupo Execute: tecnologia, inteligência artificial, marketing e estrutura comercial para empresas que querem vender mais.", "/quem-somos");
 
 const principios = [
   ["Executar primeiro", "Plano bom é o que sai do papel. Priorizamos entregar, medir e melhorar."],

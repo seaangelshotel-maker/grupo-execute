@@ -1,12 +1,9 @@
+import { meta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { dataBR, getPosts } from "@/lib/blog";
 
-export const metadata = {
-  title: "Blog — Grupo Execute",
-  description: "Artigos sobre empreendedorismo, tecnologia, marketing, inteligência artificial e gestão.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata = meta("Blog — Grupo Execute", "Artigos sobre empreendedorismo, tecnologia, marketing, inteligência artificial e gestão para quem quer vender mais.", "/blog");
 
 export default async function Blog() {
   const posts = await getPosts();

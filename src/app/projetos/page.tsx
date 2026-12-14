@@ -1,8 +1,9 @@
+import { meta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import PhoneFrame from "@/components/PhoneFrame";
 import { getCases } from "@/lib/portfolio";
 
-export const metadata = { title: "Projetos — Grupo Execute" };
+export const metadata = meta("Projetos — Grupo Execute", "Sites, lojas online e sistemas que já colocamos no ar: Lagos GO, Guida Trips, Mundo Mulher, K21 Festas e mais.", "/projetos");
 
 
 export default async function Projetos() {

@@ -1,11 +1,8 @@
+import { meta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import CatArt from "@/components/CatArt";
 
-export const metadata = {
-  title: "Soluções — Grupo Execute",
-  description: "Sites, sistemas sob medida, inteligência artificial, marketing, estrutura comercial, marca e vídeo: tudo o que sua empresa precisa para vender mais.",
-  alternates: { canonical: "/solucoes" },
-};
+export const metadata = meta("Soluções — Grupo Execute", "Sites, sistemas sob medida, inteligência artificial, marketing, estrutura comercial, marca e vídeo: tudo o que sua empresa precisa para vender mais.", "/solucoes");
 
 const cats = [
   { art: "sites", t: "Sites e lojas online", d: "Sua empresa aberta na internet o dia todo, pronta para receber clientes e pedidos.", i: ["Site da empresa e página de vendas", "Loja virtual com Pix, frete e retirada na loja", "Site de reservas: passeios, hotel, salão, eventos", "Cardápio digital e catálogo de produtos"] },
